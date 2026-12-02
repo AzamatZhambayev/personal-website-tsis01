@@ -99,6 +99,6 @@
     "id": "T17",
     "name": "Content placeholders ([TODO]) are reported",
     "ok": true,
-    "note": "18 placeholder strings to replace with real personal facts (edu.school.text, edu.subjects.3, act.interests.text, act.ach.text, act.extra.text, plans.text)"
+    "note": "0 placeholder strings to replace with real personal facts"
   }
 ]

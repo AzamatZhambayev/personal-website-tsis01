@@ -82,7 +82,7 @@ Author: Azamat Zhambayev · Course: Software Engineering, KBTU · Vibe-coding to
 |---|---|---|
 | Name, role at KBTU, major "BIS" | Author, from own university data | Public |
 | Education text, project descriptions, UI texts | Written by AI assistant, reviewed by author | Public |
-| Previous school, extra subjects, hobbies, achievements, extracurriculars, plans | **Author must supply true facts** | Placeholder `[TODO]` – Pending |
+| Previous school, extra subjects, hobbies, achievements, extracurriculars, plans | AI-drafted generic statements at the author's request; **author must verify each is true and add specifics** | Draft – verify |
 | Favicon `assets/favicon.svg` | Created for this project, MIT | Public |
 | Photographs, icons, certificates | None used | – |
 | Phone, home address, grades, documents, e-mail | Author | **Omitted** |
