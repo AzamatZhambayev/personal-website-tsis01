@@ -1,25 +1,28 @@
 :root {
-  --bg: #f6f8f7;
+  /* Palette inspired by the KBTU website: navy #001B4C, light blue-grey #F0F4FB, grey text #495057 */
+  --bg: #f0f4fb;
   --surface: #ffffff;
-  --ink: #12211f;
-  --muted: #4a5c59;
-  --brand: #0b6b5c;
+  --ink: #001b4c;
+  --muted: #495057;
+  --brand: #001b4c;
   --brand-ink: #ffffff;
-  --accent: #d9822b;
-  --line: #d5dfdc;
+  --accent: #e0a526;
+  --line: #d3dcee;
+  --hero: #001b4c;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(18, 33, 31, .06), 0 8px 24px rgba(18, 33, 31, .06);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1715;
-    --surface: #16231f;
-    --ink: #e8f0ee;
-    --muted: #a6b8b4;
-    --brand: #3fc2a9;
-    --brand-ink: #06201b;
-    --accent: #f0a65a;
-    --line: #2a3b37;
+    --bg: #07122b;
+    --surface: #0d1d42;
+    --ink: #e8eefb;
+    --muted: #aebbd6;
+    --brand: #7fa6ff;
+    --brand-ink: #001b4c;
+    --accent: #f0c24f;
+    --line: #223566;
+    --hero: #0d1d42;
     --shadow: none;
   }
 }
@@ -27,7 +30,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 16px/1.65 "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--bg);
 }
@@ -39,34 +42,38 @@ main:focus { outline: none; }
 
 .skip {
   position: absolute; left: 8px; top: -60px; z-index: 10;
-  background: var(--brand); color: var(--brand-ink);
+  background: #fff; color: #001b4c;
   padding: 10px 14px; border-radius: 8px;
 }
 .skip:focus { top: 8px; }
 
-.site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.site-header { background: #001b4c; color: #fff; border-bottom: 3px solid var(--accent); position: sticky; top: 0; z-index: 5; }
 .header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 12px; }
-.brand { font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand { font-weight: 700; font-size: 1.1rem; color: #fff; text-decoration: none; margin-right: auto; }
 .nav { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.nav a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 500; }
-.nav a:hover { background: var(--bg); color: var(--ink); }
-.nav a[aria-current="page"] { color: var(--brand-ink); background: var(--brand); }
+.nav a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: #cfd9f0; font-weight: 500; }
+.nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.nav a[aria-current="page"] { color: #001b4c; background: #fff; }
 
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang { display: inline-flex; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; overflow: hidden; }
 .lang-btn {
   font: inherit; font-size: .875rem; padding: 6px 12px; min-height: 36px;
-  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  border: 0; background: transparent; color: #fff; cursor: pointer;
 }
-.lang-btn:hover { background: var(--bg); }
-.lang-btn[aria-pressed="true"] { background: var(--accent); color: #1c1200; font-weight: 700; }
+.lang-btn:hover { background: rgba(255,255,255,.14); }
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: #001b4c; font-weight: 700; }
 
 main { padding-block: 40px 56px; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 12px; }
 h2 { font-size: 1.3rem; margin: 0 0 8px; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
 .eyebrow { color: var(--accent); font-weight: 700; margin: 0; letter-spacing: .02em; }
-.hero { padding-block: 24px 32px; animation: rise .6s ease both; }
+.hero { background: var(--hero); color: #fff; border-radius: var(--radius); padding: 32px clamp(20px, 4vw, 48px); animation: rise .6s ease both; }
+.hero .lead { color: #cfd9f0; }
 .hero p { max-width: 62ch; }
+.hero h1 { color: #fff; }
+.hero .btn { background: var(--accent); border-color: var(--accent); color: #001b4c; }
+.hero .btn-ghost { background: transparent; color: #fff; border-color: #fff; }
 
 .panel, .card {
   background: var(--surface); border: 1px solid var(--line);
