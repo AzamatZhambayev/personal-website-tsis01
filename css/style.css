@@ -22,7 +22,7 @@
     --brand-ink: #001b4c;
     --accent: #f0c24f;
     --line: #223566;
-    --hero: #0d1d42;
+    --hero: #123577;
     --shadow: none;
   }
 }
@@ -68,7 +68,7 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 12px; }
 h2 { font-size: 1.3rem; margin: 0 0 8px; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
 .eyebrow { color: var(--accent); font-weight: 700; margin: 0; letter-spacing: .02em; }
-.hero { background: var(--hero); color: #fff; border-radius: var(--radius); padding: 32px clamp(20px, 4vw, 48px); animation: rise .6s ease both; }
+.hero { margin-bottom: 20px; background: var(--hero); color: #fff; border-radius: var(--radius); padding: 32px clamp(20px, 4vw, 48px); animation: rise .6s ease both; }
 .hero .lead { color: #cfd9f0; }
 .hero p { max-width: 62ch; }
 .hero h1 { color: #fff; }
