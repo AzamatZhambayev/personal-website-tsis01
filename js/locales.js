@@ -74,7 +74,8 @@ window.I18N = {
   "privacy.text": "Сайтта аккаунттар, формалар, cookie және бақылау жоқ. Ол тек сіз таңдаған тілді өз браузеріңізде (localStorage) сақтайды. Жеке деректер ешқайда жіберілмейді.",
   "nf.title": "Бет табылмады",
   "nf.text": "Сіз іздеген бет жоқ.",
-  "nf.link": "Басты бетке оралу"
+  "nf.link": "Басты бетке оралу",
+  "noscript.text": "JavaScript өшірулі: ағылшын тілі көрсетілді. Тілді ауыстыру үшін JavaScript қажет."
  },
  "ru": {
   "site.name": "Азамат Жамбаев",
@@ -150,7 +151,8 @@ window.I18N = {
   "privacy.text": "На сайте нет аккаунтов, форм, cookie и трекинга. Он сохраняет только выбранный вами язык в вашем браузере (localStorage). Личные данные никуда не отправляются.",
   "nf.title": "Страница не найдена",
   "nf.text": "Страница, которую вы ищете, не существует.",
-  "nf.link": "Вернуться на главную"
+  "nf.link": "Вернуться на главную",
+  "noscript.text": "JavaScript отключён: показан английский. Для переключения языка нужен JavaScript."
  },
  "en": {
   "site.name": "Azamat Zhambayev",
@@ -226,6 +228,7 @@ window.I18N = {
   "privacy.text": "This website has no accounts, forms, cookies or tracking. It stores only your language choice in your own browser (localStorage). No personal data is sent to any server.",
   "nf.title": "Page not found",
   "nf.text": "The page you are looking for does not exist.",
-  "nf.link": "Back to the home page"
+  "nf.link": "Back to the home page",
+  "noscript.text": "JavaScript is off: showing English. Language switching needs JavaScript."
  }
 };

@@ -1,104 +1,122 @@
-[
-  {
-    "id": "T01",
-    "name": "Locale files contain the same keys",
-    "ok": true,
-    "note": "74 keys x 3 languages"
-  },
-  {
-    "id": "T02",
-    "name": "No empty translations",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T03",
-    "name": "Every data-i18n key used in HTML exists in all languages",
-    "ok": true,
-    "note": "109 bindings checked"
-  },
-  {
-    "id": "T04",
-    "name": "Every data-i18n-attr key exists in all languages",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T05",
-    "name": "Page title and description exist in all languages (page metadata)",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T06",
-    "name": "Pages declare UTF-8, lang, viewport, title and description",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T07",
-    "name": "Local links, scripts, styles and icons resolve to existing files",
-    "ok": true,
-    "note": "72 references"
-  },
-  {
-    "id": "T08",
-    "name": "Language switcher with kk, ru and en is present on every page",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T09",
-    "name": "Every <img> has alt text",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T10",
-    "name": "Exactly one <h1> per page",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T11",
-    "name": "Skip link, <main>, <nav aria-label> and aria-current navigation exist",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T12",
-    "name": "Kazakh uses Kazakh-specific letters and Russian uses Cyrillic",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T13",
-    "name": "js/locales.js is in sync with src/locales/*.json",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T14",
-    "name": "Responsive CSS and reduced-motion support are present",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T15",
-    "name": "No secrets, phone numbers or e-mail addresses in published files",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T16",
-    "name": "i18n.js runtime: fallback to English and language state (simulated DOM)",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "T17",
-    "name": "Content placeholders ([TODO]) are reported",
-    "ok": true,
-    "note": "0 placeholder strings to replace with real personal facts"
-  }
-]
+{
+  "generatedAt": "2026-12-02T17:55:10.464Z",
+  "baseCommit": "93b8b8f",
+  "passed": 19,
+  "total": 19,
+  "results": [
+    {
+      "id": "T01",
+      "name": "Locale files contain the same keys",
+      "ok": true,
+      "note": "75 keys x 3 languages"
+    },
+    {
+      "id": "T02",
+      "name": "No empty translations",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T03",
+      "name": "Every data-i18n key used in HTML exists in all languages",
+      "ok": true,
+      "note": "109 bindings checked"
+    },
+    {
+      "id": "T04",
+      "name": "Every data-i18n-attr key exists in all languages",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T05",
+      "name": "Page title and description exist in all languages (page metadata)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T06",
+      "name": "Pages declare UTF-8, lang, viewport, title and description",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T07",
+      "name": "Local links resolve (incl. root-absolute), #privacy exists, external links use rel=noopener",
+      "ok": true,
+      "note": "72 references"
+    },
+    {
+      "id": "T07b",
+      "name": "404 page uses only root-absolute asset and nav paths (works at any URL depth)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T08",
+      "name": "Language switcher with kk, ru and en is present on every page",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T09",
+      "name": "Every <img> has alt text",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T10",
+      "name": "Exactly one <h1> per page",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T11",
+      "name": "Skip link, <main>, labelled <nav>, and aria-current on the matching nav link",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T12",
+      "name": "Kazakh uses Kazakh-specific letters and Russian uses Cyrillic",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T13",
+      "name": "js/locales.js is in sync with src/locales/*.json",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T14",
+      "name": "Responsive CSS and reduced-motion support are present",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T15",
+      "name": "No secrets, phone numbers or e-mail addresses in published files",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T16",
+      "name": "i18n.js behaviour: URL param, storage, browser language, fallback, clicks, blocked storage",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T16b",
+      "name": "Cross-page persistence: choice made on one page is applied on the next",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "T17",
+      "name": "Content placeholders ([TODO]) are reported",
+      "ok": true,
+      "note": "0 placeholder strings to replace with real personal facts"
+    }
+  ]
+}

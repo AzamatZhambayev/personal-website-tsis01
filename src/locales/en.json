@@ -72,5 +72,6 @@
   "privacy.text": "This website has no accounts, forms, cookies or tracking. It stores only your language choice in your own browser (localStorage). No personal data is sent to any server.",
   "nf.title": "Page not found",
   "nf.text": "The page you are looking for does not exist.",
-  "nf.link": "Back to the home page"
+  "nf.link": "Back to the home page",
+  "noscript.text": "JavaScript is off: showing English. Language switching needs JavaScript."
 }

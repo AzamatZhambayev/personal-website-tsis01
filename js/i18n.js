@@ -60,7 +60,7 @@
 
   function setLang(lang) {
     if (!valid(lang)) lang = DEFAULT;
-    safeSet(lang);
+    safeSet(lang); // persisted only when the visitor actively chooses a language
     apply(lang);
   }
 
@@ -68,5 +68,5 @@
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
   });
 
-  setLang(initialLang());
+  apply(initialLang());
 })();

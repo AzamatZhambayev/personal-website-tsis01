@@ -95,7 +95,7 @@ Classification: **public** – name, university, major, project links; **private
 |---|---|---|
 | Oversharing personal data | Medium / high | Strict public/private list; contact only via GitHub; test T15 scans for e-mail, phone-like and secret-like strings. |
 | Copyright / licensing | Low / medium | No third-party images, fonts or code; own SVG; MIT licence. |
-| False claims (AI-generated "achievements") | High / high | AI is instructed to leave `[TODO]` instead of inventing facts; author must fill truthfully; T17 reports remaining placeholders. |
+| False claims (AI-generated "achievements") | High / high | First version used `[TODO]` markers. At the author's request the AI then drafted generic statements limited to what the author's own repositories support (no awards, no named school, no clubs). The author must verify every sentence before submission; `[TODO]` markers remain the tool for facts that cannot be confirmed (T17). |
 | Bias or mistakes in generated text and translations | Medium / medium | Author reviews kk/ru/en text; neutral wording; Kazakh checked for specific letters (T12). |
 | Account security (GitHub, InfinityFree) | Medium / high | Strong unique passwords, 2FA, no credentials in repo or submission. |
 
@@ -181,14 +181,14 @@ Automated tests are run with `npm test`; results were produced on 2 Dec 2026 (se
 | AC-09 | M08 (deployed HTTPS check) | Pending |
 | AC-10 | T01, T02, T13 | PASS |
 | AC-11 | T07, M04 | PASS / Pending |
-| AC-12 | T01–T17 via `npm test` | PASS (17/17) |
+| AC-12 | T01–T17 (19 cases) via `npm test` | PASS (19/19) |
 
-### Automated tests executed (17/17 passed)
+### Automated tests executed (19/19 passed)
 T01 locale key parity · T02 no empty translations · T03 data-i18n keys exist · T04 data-i18n-attr keys exist · T05 page metadata per language ·
 T06 UTF-8/lang/viewport/title/description · T07 no broken local links (72 references) · T08 language selector on all pages · T09 alt text ·
 T10 one h1 per page · T11 skip link, landmarks, aria-current · T12 Kazakh/Cyrillic characters · T13 locales.js in sync ·
 T14 responsive, dark scheme and reduced-motion CSS · T15 no secrets, e-mail or phone · T16 i18n.js runtime simulation ·
-T17 reports remaining `[TODO]` placeholders (informational).
+T17 reports remaining `[TODO]` placeholders (informational). After the agentic review (see `03_AI_Evidence.md`) T07 also checks `rel=noopener` and the `#privacy` anchor, T07b checks that the 404 page uses root-absolute paths, T11 checks that `aria-current` is on the matching page, and T16/T16b exercise `i18n.js` against a recording DOM stub (URL parameter, stored language, browser language, fallback, clicks, blocked storage, cross-page persistence).
 
 ### Manual tests (Pending – author executes and records evidence)
 | ID | Test | Expected | Result | Evidence |
@@ -213,7 +213,16 @@ T17 reports remaining `[TODO]` placeholders (informational).
 * Backup: full source in GitHub plus local copy; deployed files can be rebuilt with `npm run build`.
 
 ### Defects and corrections
-No defects were found by the automated suite on first run. Defects from manual testing: **Pending**.
+The automated suite passed on first run, but the agentic review (see `03_AI_Evidence.md`, E7) found real defects that the suite could not see; all were verified and fixed:
+* 404 page used relative paths (unstyled at `/a/b/c`) → root-absolute paths and `.htaccess` `ErrorDocument`.
+* Focus ring contrast about 1.9:1 on light backgrounds and clipped on language buttons → new focus colours, `overflow:hidden` removed.
+* Auto-detected language was stored in `localStorage` (inconsistent with the privacy statement) → stored only after a click.
+* Sticky header occupied about 240 px at 375 px width → static header on mobile.
+* Weak or vacuous tests → T07, T07b, T11, T12, T15, T16, T16b strengthened (mutation check: deliberately broken copies fail the tests).
+
+**Known limitation:** the language choice is remembered only through `localStorage`; with storage blocked, each page opens in the browser-language default (rendering still works).
+
+Defects from manual testing: **Pending**.
 
 ## 7. Repository, AI workflow and agentic review
 See `docs/03_AI_Evidence.md` (exchanges, context engineering, review log).
@@ -228,7 +237,14 @@ See `docs/03_AI_Evidence.md` (exchanges, context engineering, review log).
 | Screenshots | **Pending** |
 | Hosting limitations | InfinityFree free plan: ads-free static hosting, daily hit limits, no custom-domain registration. |
 
-### Reflection (400–600 words) – Pending
-This must be written by the author in their own words after launch. Suggested outline: what changed from the first prompt to launch;
-what was verified (tests T01–T17, manual M01–M10); what the AI got wrong or invented and how it was corrected;
-limitations (placeholders, no server-side features); next improvement (real content, optional extra language, Lighthouse audit).
+### Reflection (400–600 words) – DRAFT, author must rewrite in own words and update after launch
+> Draft prepared with the AI assistant from what really happened in this project. The submitted reflection must be in the author's own words,
+> reflect the final state (public URL, manual tests) and be 400–600 words.
+
+My first prompt was only a request to explain the assignment, and the second one asked an AI assistant to build the whole website and publish it in a new GitHub repository. The first working version was a static site generated from three JSON locale files: a small Node script renders six HTML pages, and a short JavaScript file switches between Kazakh, Russian and English. In the following iterations the project changed in three important ways. First, the visual identity moved from a generic green theme to a navy palette taken from the KBTU website. Second, the personal sections moved from honest `[TODO]` placeholders to short, generic statements, because I asked the assistant to write them. Third, after an agentic review the site became more robust: the 404 page now works at any URL depth, the focus ring is visible on light and dark areas, the language is stored only after an explicit choice, and the header no longer takes a third of a phone screen.
+
+What I verified myself: I rebuilt the site and ran the 19 automated checks, which cover translation completeness, links, accessibility markers, privacy patterns and the behaviour of the language switcher. I rendered the pages in a headless browser at desktop and 375 px widths and looked at the screenshots. I also broke the code on purpose in a scratch copy, for example the browser-language fallback and a CSS path in the 404 page, and confirmed that the tests failed. This mattered, because the first version of the test suite passed while the review still found real defects. I deployed the files to InfinityFree and checked the account status, but the public address did not answer yet at the time of writing, so deployed-site checks, HTTPS confirmation and the manual tests with another person are still my work to do and record.
+
+What the AI got wrong or could not know: it could not know my school, achievements or clubs, so it first refused to invent them, and later wrote only generic statements that I must read and correct. Some of its tests were weaker than their names claimed, for instance the accessibility test did not check that the active menu item was the right one. It also produced two small scripts that broke because of escaped characters, which cost time but was easy to find from the error message. Kazakh text generated by an AI needs a careful read by a fluent speaker, and I treat it as unreviewed until I have done that.
+
+Remaining limitations: some personal facts are still only drafted, the language choice survives page changes only when the browser allows local storage, and the site has no contact form by design, so the only contact route is my GitHub profile. The next improvement would be to replace the generic text with specific, true details, add a Lighthouse accessibility audit, set a canonical address with social preview data, and perhaps add a fourth language after the three required ones are fully reviewed.
