@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph Source["Source (git)"]
+        J1["src/locales/kk.json"]
+        J2["src/locales/ru.json"]
+        J3["src/locales/en.json"]
+        B["tools/build.js<br/>(page generator)"]
+    end
+    subgraph Site["Published static site (InfinityFree htdocs)"]
+        H["6 HTML pages<br/>index, education, activities,<br/>projects, contact, 404"]
+        LJ["js/locales.js<br/>window.I18N"]
+        I["js/i18n.js<br/>language switcher"]
+        C["css/style.css"]
+        A["assets/favicon.svg"]
+    end
+    subgraph Quality["Quality"]
+        T["tests/run.js<br/>17 automated checks"]
+    end
+    Browser(("Visitor browser<br/>localStorage: lang"))
+
+    J1 --> B
+    J2 --> B
+    J3 --> B
+    B --> H
+    B --> LJ
+    H --> I
+    LJ --> I
+    H --> C
+    H --> A
+    I <--> Browser
+    T -. verifies .-> J1
+    T -. verifies .-> H
+    T -. verifies .-> LJ
+    T -. simulates .-> I

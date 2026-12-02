@@ -1,0 +1,12 @@
+flowchart TD
+    Home["Home (index.html)<br/>intro + language selector"] --> Edu["Education<br/>KBTU, major, school, subjects"]
+    Home --> Act["Activities<br/>hobbies, achievements, extracurricular"]
+    Home --> Proj["Projects<br/>links to source code"]
+    Home --> Con["Plans &amp; contact<br/>plans, GitHub contact, privacy statement"]
+    Home --> NF["404 page"]
+    Edu <--> Act
+    Act <--> Proj
+    Proj <--> Con
+    classDef note fill:#fff,stroke:#999,stroke-dasharray:3 3
+    Lang["Language selector (kk / ru / en) is in the header of every page"]:::note
+    Home --- Lang

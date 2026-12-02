@@ -1,0 +1,12 @@
+{
+  "name": "personal-website-tsis01",
+  "version": "1.0.0",
+  "description": "Multilingual (kk/ru/en) personal website for KBTU Software Engineering TSIS #01",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tools/build.js && node tests/run.js",
+    "serve": "node tools/serve.js"
+  }
+}

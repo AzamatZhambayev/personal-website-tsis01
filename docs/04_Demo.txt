@@ -1,0 +1,9 @@
+Public HTTPS URL : TODO - e.g. https://<your-subdomain>.rf.gd or the InfinityFree subdomain you create
+Repository       : https://github.com/AzamatZhambayev/personal-website-tsis01
+Final commit     : TODO - run `git rev-parse HEAD` after the last change
+Vibe-coding tool : Claude Code (Anthropic), model Sonnet 5.5
+Login required   : No (no authentication; no test credentials needed)
+Known limitations:
+  - Placeholders [TODO] for personal facts must be replaced before submission.
+  - Kazakh/Russian/English text needs the author's review.
+  - Free hosting limits apply (InfinityFree).

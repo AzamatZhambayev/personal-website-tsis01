@@ -1,0 +1,104 @@
+[
+  {
+    "id": "T01",
+    "name": "Locale files contain the same keys",
+    "ok": true,
+    "note": "74 keys x 3 languages"
+  },
+  {
+    "id": "T02",
+    "name": "No empty translations",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T03",
+    "name": "Every data-i18n key used in HTML exists in all languages",
+    "ok": true,
+    "note": "109 bindings checked"
+  },
+  {
+    "id": "T04",
+    "name": "Every data-i18n-attr key exists in all languages",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T05",
+    "name": "Page title and description exist in all languages (page metadata)",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T06",
+    "name": "Pages declare UTF-8, lang, viewport, title and description",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T07",
+    "name": "Local links, scripts, styles and icons resolve to existing files",
+    "ok": true,
+    "note": "72 references"
+  },
+  {
+    "id": "T08",
+    "name": "Language switcher with kk, ru and en is present on every page",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T09",
+    "name": "Every <img> has alt text",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T10",
+    "name": "Exactly one <h1> per page",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T11",
+    "name": "Skip link, <main>, <nav aria-label> and aria-current navigation exist",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T12",
+    "name": "Kazakh uses Kazakh-specific letters and Russian uses Cyrillic",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T13",
+    "name": "js/locales.js is in sync with src/locales/*.json",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T14",
+    "name": "Responsive CSS and reduced-motion support are present",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T15",
+    "name": "No secrets, phone numbers or e-mail addresses in published files",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T16",
+    "name": "i18n.js runtime: fallback to English and language state (simulated DOM)",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "T17",
+    "name": "Content placeholders ([TODO]) are reported",
+    "ok": true,
+    "note": "18 placeholder strings to replace with real personal facts (edu.school.text, edu.subjects.3, act.interests.text, act.ach.text, act.extra.text, plans.text)"
+  }
+]

@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor V as Visitor
+    participant P as HTML page
+    participant I as js/i18n.js
+    participant L as window.I18N (locales.js)
+    participant S as localStorage
+
+    V->>P: Open page (optionally ?lang=kk)
+    P->>I: Script loads
+    I->>I: initialLang(): URL param > storage > browser language > en
+    I->>S: getItem("lang") (try/catch)
+    I->>L: read dictionary for chosen language
+    I->>P: set html[lang], texts, aria-labels, title, meta description
+    V->>P: Click "Русский" button
+    P->>I: click handler -> setLang("ru")
+    I->>S: setItem("lang","ru")
+    I->>L: read dictionary "ru" (missing key falls back to en)
+    I->>P: update all [data-i18n] nodes, set aria-pressed
+    V->>P: Navigate to another page
+    P->>I: Script loads again
+    I->>S: getItem("lang") = "ru"
+    I->>P: page opens already in Russian
